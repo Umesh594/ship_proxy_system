@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   offshore-proxy:
     build:
@@ -8,6 +6,8 @@ services:
     container_name: offshore_proxy
     ports:
       - "8081:8081"
+    networks:
+      - shipnet
 
   ship-proxy:
     build:
@@ -22,3 +22,9 @@ services:
       - "8080:8080"
     depends_on:
       - offshore-proxy
+    networks:
+      - shipnet
+
+networks:
+  shipnet:
+    driver: bridge
