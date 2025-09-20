@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  offshore-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: offshore_proxy
+    ports:
+      - "8081:8081"
+
+  ship-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: ship_proxy
+    environment:
+      - OFFSHORE_HOST=offshore-proxy   # must match service name
+      - OFFSHORE_PORT=8081
+      - LISTEN_PORT=8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - offshore-proxy
